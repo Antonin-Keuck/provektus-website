@@ -1,36 +1,290 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Provektus - Site Vitrine Premium
 
-## Getting Started
+Site vitrine moderne pour l'agence Provektus, spécialisée dans l'accompagnement IT des PME et startups.
 
-First, run the development server:
+## 🚀 Technologies
+
+- **Framework** : Next.js 15 (App Router)
+- **Language** : TypeScript
+- **Styling** : Tailwind CSS v4
+- **Animations** : Framer Motion
+- **Polices** : Inter & Manrope (Google Fonts)
+- **Linting** : ESLint + Prettier
+- **Git Hooks** : Husky + lint-staged
+
+## 🎨 Design System
+
+### Couleurs
+
+- **Primaire** : `#5347d0` (violet)
+- **Gris** : `#3d3d3d` (texte)
+- **Fond** : `#ffffff` (blanc)
+
+### Typographies
+
+- **Titres** : Manrope (font-heading)
+- **Texte** : Inter (font-sans)
+
+## 📁 Structure du projet
+
+```
+src/
+├── app/                    # App Router (Next.js 15)
+│   ├── (public-pages)/     # Pages publiques
+│   ├── services/           # Pages services
+│   ├── contact/            # Page contact
+│   ├── layout.tsx          # Layout principal
+│   ├── page.tsx            # Page d'accueil
+│   └── globals.css         # Styles globaux
+├── components/             # Composants réutilisables
+│   ├── ui/                 # Composants UI de base
+│   ├── layout/             # Composants de mise en page
+│   └── sections/           # Sections de pages
+├── data/                   # Données statiques
+├── lib/                    # Utilitaires et helpers
+└── content/                # Contenu markdown (blog, cas clients)
+```
+
+## 🛠️ Installation
+
+1. **Cloner le projet**
+
+```bash
+git clone <repository-url>
+cd provektus-website
+```
+
+2. **Installer les dépendances**
+
+```bash
+npm install
+```
+
+3. **Lancer en développement**
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+4. **Ouvrir dans le navigateur**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 📜 Scripts disponibles
 
-## Learn More
+```bash
+# Développement
+npm run dev          # Lance le serveur de développement
+npm run build        # Build de production
+npm run start        # Lance le serveur de production
 
-To learn more about Next.js, take a look at the following resources:
+# Qualité de code
+npm run lint         # Vérification ESLint
+npm run lint:fix     # Correction automatique ESLint
+npm run format       # Formatage Prettier
+npm run format:check # Vérification formatage
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Analyse
+npm run analyze      # Analyse du bundle
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🔧 Configuration
 
-## Deploy on Vercel
+### Variables d'environnement
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Créer un fichier `.env.local` :
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```env
+# Base URL
+NEXT_PUBLIC_BASE_URL=https://provektus.fr
+
+# Analytics (optionnel)
+NEXT_PUBLIC_GA_ID=your-ga-id
+NEXT_PUBLIC_PLAUSIBLE_DOMAIN=provektus.fr
+
+# Email (pour le formulaire de contact)
+SMTP_HOST=your-smtp-host
+SMTP_PORT=587
+SMTP_USER=your-smtp-user
+SMTP_PASS=your-smtp-password
+
+# reCAPTCHA
+NEXT_PUBLIC_RECAPTCHA_SITE_KEY=your-recaptcha-site-key
+RECAPTCHA_SECRET_KEY=your-recaptcha-secret-key
+```
+
+## 🚀 Déploiement
+
+### Vercel (Recommandé)
+
+1. Connecter le repository à Vercel
+2. Configurer les variables d'environnement
+3. Déployer automatiquement
+
+### Autres plateformes
+
+```bash
+# Build
+npm run build
+
+# Démarrer le serveur
+npm run start
+```
+
+## 📱 Fonctionnalités
+
+### ✅ Implémentées
+
+- [x] Page d'accueil avec Hero animé
+- [x] Section Services avec cartes interactives
+- [x] Section Métriques avec compteurs animés
+- [x] FAQ avec accordéon
+- [x] Page Services complète
+- [x] Formulaire de contact fonctionnel
+- [x] Navigation responsive
+- [x] Footer avec liens
+- [x] SEO complet (meta tags, OpenGraph, Twitter Cards)
+- [x] Sitemap.xml dynamique
+- [x] Robots.txt
+- [x] Animations Framer Motion
+- [x] Design system cohérent
+- [x] Accessibilité de base
+- [x] Performance optimisée
+
+### 🔄 À implémenter
+
+- [ ] Pages de services individuelles
+- [ ] Page Cas clients avec études de cas
+- [ ] Blog avec articles
+- [ ] Page À propos
+- [ ] Pages légales (Mentions, CGU, Privacy)
+- [ ] Intégration Calendly
+- [ ] Base de données (Prisma + PostgreSQL)
+- [ ] Envoi d'emails (Resend)
+- [ ] Analytics (Plausible/GA4)
+- [ ] reCAPTCHA
+- [ ] Dark mode
+- [ ] Multilingue (i18n)
+
+## 🎯 Prochaines étapes
+
+### 1. Intégrations externes
+
+#### Analytics
+
+```bash
+# Installer Plausible ou GA4
+npm install @plausible/analytics
+# ou
+npm install gtag
+```
+
+#### Base de données
+
+```bash
+# Installer Prisma
+npm install prisma @prisma/client
+npx prisma init
+```
+
+#### Email
+
+```bash
+# Installer Resend
+npm install resend
+```
+
+#### Calendly
+
+```html
+<!-- Intégrer dans la page contact -->
+<iframe
+  src="https://calendly.com/your-calendly"
+  width="100%"
+  height="600px"
+></iframe>
+```
+
+### 2. Contenu à ajouter
+
+#### Images et assets
+
+- [ ] Logo Provektus (SVG préféré)
+- [ ] Images de cas clients
+- [ ] Photos d'équipe
+- [ ] Images pour le blog
+- [ ] Favicon et icônes
+- [ ] Image OpenGraph (1200x630px)
+
+#### Contenu rédactionnel
+
+- [ ] 3-5 études de cas détaillées
+- [ ] 5-10 articles de blog
+- [ ] Contenu page À propos
+- [ ] Textes légaux (Mentions, CGU, Privacy)
+
+### 3. Optimisations
+
+#### Performance
+
+- [ ] Optimisation des images (next/image)
+- [ ] Lazy loading des composants
+- [ ] Compression des assets
+- [ ] Cache stratégies
+
+#### SEO
+
+- [ ] Schema.org JSON-LD
+- [ ] Rich snippets
+- [ ] Optimisation des URLs
+- [ ] Balises meta par page
+
+#### Accessibilité
+
+- [ ] Tests avec screen readers
+- [ ] Navigation au clavier
+- [ ] Contrastes WCAG AA
+- [ ] Alt text pour toutes les images
+
+## 🐛 Dépannage
+
+### Erreurs courantes
+
+1. **Erreur de build Tailwind**
+
+```bash
+# Vérifier la configuration Tailwind
+npm run build
+```
+
+2. **Erreur de types TypeScript**
+
+```bash
+# Vérifier les types
+npx tsc --noEmit
+```
+
+3. **Erreur de linting**
+
+```bash
+# Corriger automatiquement
+npm run lint:fix
+```
+
+## 📞 Support
+
+Pour toute question ou problème :
+
+- Email : contact@provektus.fr
+- Documentation : [Next.js](https://nextjs.org/docs)
+- Tailwind CSS : [Documentation](https://tailwindcss.com/docs)
+
+## 📄 Licence
+
+Ce projet est propriétaire de Provektus. Tous droits réservés.
+
+---
+
+**Provektus** - Partenaire produit & IT des PME/startups
